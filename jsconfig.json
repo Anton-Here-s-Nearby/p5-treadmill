@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "checkJs": false,
+    "noEmit": true
+  },
+  "include": [
+    "lessons/**/*.js",
+    "node_modules/p5/types/global.d.ts",
+    "node_modules/p5/types/p5.d.ts"
+  ]
+}
