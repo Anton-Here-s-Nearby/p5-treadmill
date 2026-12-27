@@ -4,7 +4,7 @@ import { Writable } from 'node:stream';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import p5Lessons from './vite-plugin-p5-lessons.js';
+import p5Lessons from '../vite-plugin-p5-lessons.js';
 
 // ---------- вспомогательные функции ----------
 
@@ -200,9 +200,11 @@ describe('настоящий проект', () => {
 
   it('типы p5 для подсказок VS Code на месте и указаны в jsconfig.json', () => {
     const config = JSON.parse(fs.readFileSync(path.join(root, 'jsconfig.json'), 'utf8'));
-    const include = config.include.join(' ');
-    expect(include).toContain('lessons/**/*.js');
-    for (const rel of config.include.filter((p) => p.endsWith('.d.ts'))) {
+    expect(config.include.join(' ')).toContain('lessons/**/*.js');
+    // Файлы из node_modules нужно перечислять в "files": из "include" их убирает "exclude"
+    const typeFiles = (config.files || []).filter((p) => p.endsWith('.d.ts'));
+    expect(typeFiles.length, 'в jsconfig.json нет .d.ts файлов в "files"').toBeGreaterThan(0);
+    for (const rel of typeFiles) {
       expect(fs.existsSync(path.join(root, rel)), `нет файла ${rel}`).toBe(true);
     }
   });

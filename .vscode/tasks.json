@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Сервер (npm run dev)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": false },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Тесты (npm test)",
+      "type": "npm",
+      "script": "test",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "focus": false },
+      "group": { "kind": "test", "isDefault": true }
+    }
+  ]
+}
