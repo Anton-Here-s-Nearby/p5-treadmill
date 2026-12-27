@@ -4,7 +4,7 @@ import { Writable } from 'node:stream';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import p5Lessons from '../vite-plugin-p5-lessons.js';
+import p5Lessons from './vite-plugin-p5-lessons.js';
 
 // ---------- вспомогательные функции ----------
 
@@ -176,9 +176,9 @@ describe('настоящий проект', () => {
 
   const lessons = fs.existsSync(lessonsDir)
     ? fs
-        .readdirSync(lessonsDir, { withFileTypes: true })
-        .filter((d) => d.isDirectory() && fs.existsSync(path.join(lessonsDir, d.name, 'sketch.js')))
-        .map((d) => d.name)
+      .readdirSync(lessonsDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && fs.existsSync(path.join(lessonsDir, d.name, 'sketch.js')))
+      .map((d) => d.name)
     : [];
 
   it('есть хотя бы один урок', () => {

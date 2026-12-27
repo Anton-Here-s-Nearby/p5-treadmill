@@ -5,7 +5,7 @@
     "noEmit": true
   },
   "include": [
-    "lessons/**/*.js",
+    "lessons/**/*.js"
   ],
   "files": [
     "node_modules/p5/types/global.d.ts",

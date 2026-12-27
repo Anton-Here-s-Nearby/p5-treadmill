@@ -1,23 +1,21 @@
 {
   // --- Меньше отвлекающего ---
   "workbench.startupEditor": "none",
-  "chat.disableAIFeatures": true,
-  "editor.minimap.enabled": false,
-  "editor.stickyScroll.enabled": false,
-  "breadcrumbs.enabled": false,
-  "explorer.confirmDragAndDrop": false,
+  "chat.disableAIFeatures": false,
+  "editor.minimap.enabled": true,
+  "editor.stickyScroll.enabled": true,
+  "breadcrumbs.enabled": true,
+  "explorer.confirmDragAndDrop": true,
   "git.openRepositoryInParentFolders": "never",
-  "git.autofetch": false,
-  "javascript.updateImportsOnFileMove.enabled": "never",
-  "javascript.suggest.autoImports": false,
-
+  "git.autofetch": true,
+  "js/ts.updateImportsOnFileMove.enabled": "prompt",
+  "js/ts.suggest.autoImports": true,
   // --- Подсказки: только по делу ---
   "editor.wordBasedSuggestions": "off",
   "editor.acceptSuggestionOnEnter": "off",
   "editor.suggest.showSnippets": false,
   "editor.parameterHints.enabled": true,
   "editor.hover.delay": 300,
-
   // --- Сохранение и форматирование ---
   // Файл сохраняется при переходе в браузер: страница обновляется
   // один раз, а не на каждой недописанной строке.
@@ -26,14 +24,12 @@
   "[javascript]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
   },
-
   // --- Внешний вид редактора ---
   "editor.fontSize": 16,
   "editor.tabSize": 2,
   "editor.wordWrap": "on",
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
-
   // --- Терминал и проводник ---
   "terminal.integrated.defaultProfile.windows": "Git Bash",
   "files.exclude": {
